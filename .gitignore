@@ -1,0 +1,10 @@
+# Vim temporary files
+*.swp
+*~
+
+# Editor folders
+.vscode/
+.idea/
+
+# Local settings that are personal
+*.local
