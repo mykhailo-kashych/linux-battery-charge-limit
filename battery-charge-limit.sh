@@ -6,6 +6,21 @@
 set -eu
 
 LIMIT="${BATTERY_CHARGE_LIMIT:-80}"
+
+# The limit must be a whole number.
+case "$LIMIT" in
+    ''|*[!0-9]*)
+        echo "Error: charge limit must be a whole number, got '$LIMIT'." >&2
+        exit 1
+        ;;
+esac
+
+# The limit must be a percentage from 1 to 100.
+if [ "$LIMIT" -lt 1 ] || [ "$LIMIT" -gt 100 ]; then
+    echo "Error: charge limit must be between 1 and 100, got $LIMIT." >&2
+    exit 1
+fi
+
 found=0
 
 for file in /sys/class/power_supply/BAT*/charge_control_end_threshold; do
