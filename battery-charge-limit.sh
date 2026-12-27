@@ -1,0 +1,20 @@
+#!/bin/sh
+# Set the battery charge limit on Linux.
+# It finds the battery by itself, so the name (BAT0, BAT1) is not hardcoded.
+
+set -eu
+
+LIMIT=80
+found=0
+
+for file in /sys/class/power_supply/BAT*/charge_control_end_threshold; do
+    [ -e "$file" ] || continue
+    echo "$LIMIT" > "$file"
+    echo "Charge limit set to ${LIMIT}% in $file"
+    found=1
+done
+
+if [ "$found" -eq 0 ]; then
+    echo "Error: no battery with charge limit support was found." >&2
+    exit 1
+fi
