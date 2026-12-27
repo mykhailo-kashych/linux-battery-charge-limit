@@ -4,6 +4,7 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
+EnvironmentFile=-/etc/default/battery-charge-limit
 ExecStart=/usr/local/bin/battery-charge-limit.sh
 RemainAfterExit=yes
 

@@ -1,0 +1,4 @@
+# Settings for battery-charge-limit.
+# Copy this file to /etc/default/battery-charge-limit to use it.
+# The value must be a whole number from 1 to 100.
+BATTERY_CHARGE_LIMIT=80
