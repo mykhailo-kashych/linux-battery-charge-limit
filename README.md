@@ -18,3 +18,52 @@ This project installs a small `systemd` service. At every boot it runs a script 
 4. writes the limit to the kernel.
 
 So the limit is set again automatically, every time.
+
+## Requirements
+
+- Linux with `systemd`
+- A kernel that supports a charge limit for your battery
+- `sudo` (administrator) access
+
+To check if your laptop is supported, run:
+
+```bash
+ls /sys/class/power_supply/BAT*/charge_control_end_threshold
+```
+
+If the file is listed, your laptop is supported. If you see "No such file", this project cannot help.
+
+## Install
+
+```bash
+git clone https://github.com/mykhailo-kashych/linux-battery-charge-limit.git
+cd linux-battery-charge-limit
+sudo ./install.sh
+```
+
+The installer copies the script and the service, creates a default config (only if you do not have one), and starts the service.
+
+Check that it works:
+
+```bash
+cat /sys/class/power_supply/BAT*/charge_control_end_threshold
+systemctl status battery-charge-limit.service
+```
+
+The first command should print your limit (for example `80`). The service shows `active (exited)`. This is normal for a service that runs once.
+
+## Configure
+
+The settings file is `/etc/default/battery-charge-limit`:
+
+```
+BATTERY_CHARGE_LIMIT=80
+```
+
+Change the number (1 to 100), then restart the service:
+
+```bash
+sudo systemctl restart battery-charge-limit.service
+```
+
+A wrong value (for example `abc` or `500`) is rejected with an error message.
