@@ -1,6 +1,6 @@
 # linux-battery-charge-limit
 
-Set a battery charge limit on Linux and keep it after every restart.
+Protect your laptop battery: set a charge limit on Linux and keep it after every restart.
 
 ## The problem
 
