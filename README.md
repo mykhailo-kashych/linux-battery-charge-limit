@@ -67,3 +67,32 @@ sudo systemctl restart battery-charge-limit.service
 ```
 
 A wrong value (for example `abc` or `500`) is rejected with an error message.
+
+## Uninstall
+
+```bash
+sudo ./uninstall.sh
+```
+
+This removes the service and the script. Your config file is kept. The current charge limit stays active until the next restart.
+
+## How it works
+
+| File | Installed to | Purpose |
+|---|---|---|
+| `battery-charge-limit.sh` | `/usr/local/bin/` | Finds the battery, checks the limit, writes it |
+| `systemd/battery-charge-limit.service` | `/etc/systemd/system/` | Runs the script once at every boot |
+| `config/battery-charge-limit.example` | `/etc/default/battery-charge-limit` | Your settings |
+
+## Security notes
+
+The script runs as root, so it is written carefully:
+
+- The limit is validated before it is used.
+- systemd reads the config with `EnvironmentFile`. The file is never run as code.
+- The config file is owned by root, so a normal user cannot change it.
+
+## Known limitations
+
+- Tested only on Fedora, on one ASUS laptop.
+- Not tested after suspend or hibernate. If your limit resets after sleep, please open an issue.
