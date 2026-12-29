@@ -103,7 +103,6 @@ These features are planned. Nothing here is promised, and the order can change.
 
 - [ ] Python tray app to change the limit (#12)
 - [ ] KDE Plasma widget (#13)
-- [ ] GNOME Shell extension (#14)
-- [ ] CI with ShellCheck (#15)
+- [ ] CI with ShellCheck (#14)
 
 See the [milestones](https://github.com/mykhailo-kashych/linux-battery-charge-limit/milestones) for details.
