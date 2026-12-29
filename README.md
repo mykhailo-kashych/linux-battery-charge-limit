@@ -96,3 +96,13 @@ The script runs as root, so it is written carefully:
 
 - Tested only on Fedora, on one ASUS laptop.
 - Not tested after suspend or hibernate. If your limit resets after sleep, please open an issue.
+
+## Roadmap
+
+These features are planned. Nothing here is promised, and the order can change.
+
+- [ ] Python tray app to change the limit (#12)
+- [ ] KDE Plasma widget (#13)
+- [ ] CI with ShellCheck (#14)
+
+See the [milestones](https://github.com/mykhailo-kashych/linux-battery-charge-limit/milestones) for details.
